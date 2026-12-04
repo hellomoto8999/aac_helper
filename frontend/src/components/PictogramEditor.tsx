@@ -415,10 +415,12 @@ export default function PictogramEditor() {
 
       <div
         className="page-area"
+        style={{ "--page-margin-x": `${sideMargin}mm` } as CSSProperties}
         onMouseDown={handlePageMouseDown}
         onClick={handlePageClick}
         onContextMenu={handleContextMenu}
       >
+        <div className="page-ruler" style={{ zoom }} aria-hidden="true" />
         <div
           className={`a4-page${frame ? "" : " no-frame"}${wrap ? "" : " no-wrap"} ${
             paged ? "a4-page--split" : "a4-page--join"

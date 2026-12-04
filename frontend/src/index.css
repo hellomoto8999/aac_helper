@@ -2413,3 +2413,81 @@ input:focus-visible {
     display: none !important;
   }
 }
+
+/* ================= Rifiniture foglio ================= */
+.page-ruler {
+  position: relative;
+  z-index: 0;
+  width: 210mm;
+  height: 20px;
+  margin: 0 auto 8px;
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--muted) 60%, transparent) 0 1px,
+      transparent 1px 10px
+    ),
+    repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--text) 55%, transparent) 0 1px,
+      transparent 1px 50px
+    );
+  background-size: auto 5px, auto 10px;
+  background-position: left bottom, left bottom;
+  background-repeat: repeat-x, repeat-x;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.a4-page {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: 900px) {
+  .page-ruler {
+    display: none;
+  }
+}
+
+@media print {
+  .page-ruler {
+    display: none !important;
+  }
+}
+
+.page-ruler::before,
+.page-ruler::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--word-blue) 42%, transparent);
+  pointer-events: none;
+}
+
+.page-ruler::before {
+  left: var(--page-margin-x, 16mm);
+}
+
+.page-ruler::after {
+  right: var(--page-margin-x, 16mm);
+}
+
+.app__header h1::before {
+  display: none;
+}
+
+.app__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex: 0 0 auto;
+}

@@ -65,6 +65,9 @@ export default function App() {
       <div className="app">
         <header className="app__header">
           <h1>
+            <span className="app__logo" aria-hidden="true">
+              <Icon name="logo" size={20} />
+            </span>
             <span className="app__docname">{t("doc.untitled")}</span>
             <span className="app__title-sep">-</span>
             <span className="app__appname">AAC Helper</span>

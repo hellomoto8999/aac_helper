@@ -29,6 +29,7 @@ export type IconName =
   | "moon"
   | "save"
   | "newDoc"
+  | "logo"
   | "download"
   | "upload"
   | "trash"
@@ -163,6 +164,12 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M6 3h8l4 4v14H6z" />
       <path d="M14 3v4h4" />
       <path d="M12 11v6M9 14h6" />
+    </>
+  ),
+  logo: (
+    <>
+      <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+      <path d="M7 9h3M7 13h10M13 9h4" />
     </>
   ),
   download: (
